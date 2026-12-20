@@ -65,18 +65,10 @@ EOF
 
 # 3. Download & Extract LMMS 1.3.0-alpha.2 AppImage directly into /opt/lmms
 mkdir -p config/includes.chroot/opt/lmms
-echo "Fetching LMMS 1.3.0-alpha.2 AppImage from GitHub Releases..."
-APPIMAGE_URL=$(curl -s "https://github.com" \
+echo "Downloading LMMS 1.3.0-alpha.2 AppImage..."
+APPIMAGE_URL="https://github.com/LMMS/lmms/releases/download/v1.3.0-alpha.2/lmms-1.3.0-alpha.2-linux-x86_64.AppImage"
 
-  | jq -r '.assets[] | select(.name | test("linux.*x86_64.*\\.AppImage$"; "i")) | .browser_download_url' \
-  | head -n 1)
-
-if [ -z "$APPIMAGE_URL" ] || [ "$APPIMAGE_URL" = "null" ]; then
-  echo "ERROR: Could not resolve LMMS 1.3.0-alpha.2 AppImage URL."
-  exit 1
-fi
-
-curl -L "$APPIMAGE_URL" -o /tmp/lmms.AppImage
+curl -fL "$APPIMAGE_URL" -o /tmp/lmms.AppImage
 chmod +x /tmp/lmms.AppImage
 cd /tmp
 ./lmms.AppImage --appimage-extract
