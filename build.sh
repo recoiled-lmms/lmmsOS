@@ -53,6 +53,8 @@ mkdir -p \
     "${INCLUDES}/usr/share/plymouth/themes/lmmsos" \
     "${INCLUDES}/usr/local/bin" \
     "${INCLUDES}/opt/lmms" \
+    "${INCLUDES}/etc/live" \
+    "${CONFIG_DIR}/package-lists" \
     "${HOOKS}" \
     "${APPIMAGE_DIR}"
 
@@ -621,7 +623,7 @@ log "Building Debian ${DISTRO} ${ARCH} live ISO. This can take a while."
 lb build
 
 shopt -s nullglob
-isos=("${SCRIPT_DIR}"/work/*.iso)
-(( ${#isos[@]} > 0 )) || die "live-build completed but no ISO was found in work/."
+isos=("${SCRIPT_DIR}"/*.iso)
+(( ${#isos[@]} > 0 )) || die "live-build completed but no ISO was found."
 log "Build complete:"
 printf '  %s\n' "${isos[@]}"
