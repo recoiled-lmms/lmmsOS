@@ -1,0 +1,30 @@
+name: Build lmmsOS ISO
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install live-build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso isolinux syslinux-common curl jq
+
+      - name: Build lmmsOS ISO
+        run: |
+          chmod +x build.sh
+          sudo ./build.sh
+
+      - name: Upload lmmsOS ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lmmsOS-1.3.0-alpha2-amd64
+          path: work/*.iso
+          retention-days: 14
